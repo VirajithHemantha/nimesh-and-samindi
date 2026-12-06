@@ -1,14 +1,17 @@
 // Receives RSVPs and wishes from the invitation and forwards them to the Google Apps Script
 // web app, which writes them into the "RSVP" and "Wishes" sheets.
-// Set GOOGLE_SCRIPT_URL (and optionally GOOGLE_SCRIPT_SECRET) in .env.local / your host.
+// GOOGLE_SCRIPT_URL in the environment overrides the built-in URL below.
 
 import { NextResponse } from "next/server";
 import { invitation } from "../../data";
 
+const DEFAULT_SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbyfp7kbifPcPnJLdEUMju1QWHJPFoC08BwsHdv-AXGpUSMWVr4bTXGxJUUZgMkJbK5D/exec";
+
 const text = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : "");
 
 export async function POST(req: Request) {
-  const scriptUrl = process.env.GOOGLE_SCRIPT_URL;
+  const scriptUrl = process.env.GOOGLE_SCRIPT_URL || DEFAULT_SCRIPT_URL;
   if (!scriptUrl) {
     return NextResponse.json({ ok: false, error: "Submissions are not configured yet." }, { status: 503 });
   }

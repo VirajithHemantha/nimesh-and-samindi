@@ -24,7 +24,7 @@ Open `/admin` to generate a guest link (`/{guest name}`) and the WhatsApp messag
 
 1. Open the spreadsheet → Extensions → Apps Script, paste `google-apps-script/Code.gs`.
 2. Deploy → New deployment → Web app (Execute as **Me**, access **Anyone**), copy the `/exec` URL.
-3. Copy `.env.example` to `.env.local` and set `GOOGLE_SCRIPT_URL` (also on your host).
+3. The web-app URL is built into `app/api/submit/route.ts`; set `GOOGLE_SCRIPT_URL` only to override it.
 
 The `RSVP` and `Wishes` sheets are created with headers on the first submission.
 Wishes are only stored in the sheet; they are not shown on the invitation.
