@@ -8,7 +8,7 @@ import { C, F, invitation as inv } from "../data";
 const shadow = "0 1px 10px rgba(255,253,248,0.9)";
 const ease = [0.65, 0, 0.35, 1] as const;
 
-export default function Curtain({ open, onOpen }: { open: boolean; onOpen: () => void }) {
+export default function Curtain({ open, onOpen, guest = "" }: { open: boolean; onOpen: () => void; guest?: string }) {
   // lock page scroll while the curtain is closed
   useEffect(() => {
     document.documentElement.style.overflow = open ? "" : "hidden";
@@ -88,12 +88,17 @@ export default function Curtain({ open, onOpen }: { open: boolean; onOpen: () =>
                   textShadow: shadow,
                 }}
               >
-                <span className="block">{inv.bride}</span>
+                <span className="block">{inv.groom}</span>
                 <span className="my-0.5 block" style={{ fontFamily: F.script, color: C.gold, textTransform: "none", fontSize: "0.72em", lineHeight: 1 }}>
                   &amp;
                 </span>
-                <span className="block">{inv.groom}</span>
+                <span className="block">{inv.bride}</span>
               </h2>
+              {guest && (
+                <p className="mb-1 break-words" style={{ fontFamily: F.script, color: C.green, fontSize: "1.9rem", lineHeight: 1.15, textShadow: shadow }}>
+                  Dear {guest}
+                </p>
+              )}
               <p className="mb-8 text-sm italic" style={{ fontFamily: F.body, color: C.ink, textShadow: shadow }}>
                 Request the honour of your presence
               </p>

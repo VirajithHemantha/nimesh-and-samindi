@@ -25,25 +25,25 @@ export const F = {
 };
 
 export const invitation = {
-  bride: "Nethmi",
-  groom: "Kavindu",
-  initials: ["N", "K"] as const,
+  groom: "Nimesh",
+  bride: "Samindi",
+  initials: ["N", "S"] as const,
+  groomFather: "Mr. Indika Kodithuwakku",
+  brideFather: "Mr. Tharanga Roshan",
   // ISO date-time with Sri Lanka offset — drives the countdown & calendar links
-  weddingStart: "2027-12-12T09:45:00+05:30",
-  weddingEnd: "2027-12-12T23:30:00+05:30",
-  dateLong: "Sunday, December 12, 2027",
-  dateShort: "12 . 12 . 27",
-  rsvpBy: "Kindly respond by the 15th of November 2027",
+  weddingStart: "2027-01-28T09:00:00+05:30",
+  weddingEnd: "2027-01-28T17:00:00+05:30",
+  dateLong: "Thursday, January 28, 2027",
+  dateShort: "28 . 01 . 27",
+  rsvpBy: "Kindly respond by the 10th of January 2027",
   maxGuests: 4,
 
   // Photos (set to null to show the "Your photo" placeholder)
-  heroPhoto: "/photos/hero.webp" as string | null,
+  heroPhoto: "/photos/couple.webp" as string | null,
   storyPhoto: "/photos/story.webp" as string | null,
 
-
   events: [
-    { icon: "rings", title: "PORUWA CEREMONY", time: "9:45 AM", place: "Jetwing Lighthouse, Galle", detail: "Traditional Poruwa ceremony on the Ocean Lawn" },
-    { icon: "utensils", title: "RECEPTION", time: "6:30 PM", place: "Jetwing Lighthouse, Galle", detail: "Dinner, music and dancing in the Ballroom" },
+    { icon: "rings", title: "WEDDING CELEBRATION", time: "9:00 AM – 5:00 PM", place: "Tamarind Moon Hotel", detail: "Tamarindmoon, Aluthgoda, Dickwella" },
   ],
 
   dressCode: {
@@ -53,8 +53,10 @@ export const invitation = {
   },
 
   venue: {
-    name: "Jetwing Lighthouse",
-    address: "Dadella, Galle 80000, Sri Lanka",
+    name: "Tamarind Moon Hotel",
+    address: "Tamarindmoon, Aluthgoda, Dickwella, Sri Lanka",
   },
-
 };
+
+/** "Nimesh & Samindi" — the order the couple is introduced in. */
+export const coupleNames = `${invitation.groom} & ${invitation.bride}`;

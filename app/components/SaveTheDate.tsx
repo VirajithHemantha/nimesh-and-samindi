@@ -5,7 +5,7 @@ import { ChevronDown } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { C, F, invitation as inv } from "../data";
 
-const title = `${inv.bride} & ${inv.groom}'s Wedding`;
+const title = `${inv.groom} & ${inv.bride}'s Wedding`;
 const details = inv.events.map((e) => `${e.title} — ${e.time}, ${e.place}`).join("\n");
 const location = `${inv.venue.name}, ${inv.venue.address}`;
 

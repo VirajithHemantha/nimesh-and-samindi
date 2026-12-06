@@ -7,7 +7,7 @@ import {
   Montserrat,
   Playfair_Display,
 } from "next/font/google";
-import { invitation } from "./data";
+import { coupleNames, invitation } from "./data";
 import "./globals.css";
 
 const cinzel = Cinzel_Decorative({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-cinzel-decorative" });
@@ -18,8 +18,8 @@ const playfair = Playfair_Display({ subsets: ["latin"], weight: ["400", "500", "
 const marcellus = Marcellus({ subsets: ["latin"], weight: "400", variable: "--font-marcellus" });
 
 export const metadata: Metadata = {
-  title: `${invitation.bride} & ${invitation.groom} — Wedding Invitation`,
-  description: `Join us for the wedding of ${invitation.bride} & ${invitation.groom} on ${invitation.dateLong}.`,
+  title: `${coupleNames} — Wedding Invitation`,
+  description: `Join us for the wedding of ${coupleNames} on ${invitation.dateLong}.`,
   openGraph: { images: ["/og.jpg"] },
 };
 
